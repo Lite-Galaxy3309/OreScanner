@@ -1,0 +1,20 @@
+name: OreScanner
+version: '${project.version}'
+main: com.minecwork.orescanner.OreScannerPlugin
+api-version: '1.20'
+description: Clock-shaped ore scanner that reveals every ore within a 10 block radius.
+author: minecwork
+website: https://papermc.io
+
+commands:
+  orescanner:
+    description: Manage the ore scanner (reload, give, info).
+    usage: /orescanner <reload|give|info>
+    aliases: [os]
+    permission: orescanner.admin
+    permission-message: You do not have permission to use the ore scanner.
+
+permissions:
+  orescanner.admin:
+    description: Allows reloading the config and handing out scanners.
+    default: op

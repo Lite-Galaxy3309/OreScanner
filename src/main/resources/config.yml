@@ -1,0 +1,70 @@
+# OreScanner configuration (Paper 1.20.1)
+# Reload with /orescanner reload   (or restart the server)
+
+# Radius in blocks that one right-click scans. 10 = the default ore scanner.
+radius: 10
+
+# true  = spherical radius (the honest "10 blocks around me")
+# false = cube, radius blocks along every axis
+sphere: true
+
+# Blocks a single scan may look at. A radius 10 sphere is 4169 blocks.
+# Raise this only if you also raise the radius; the cap keeps the main thread
+# safe if someone edits the config to something huge.
+max-blocks: 60000
+
+# Seconds a player must wait between two scans. 0 disables the cooldown.
+cooldown-seconds: 3
+
+# Sound played when a scan starts. Any Bukkit Sound name, e.g. BLOCK_BEACON_ACTIVATE.
+scan-sound: BLOCK_BEACON_ACTIVATE
+
+# Where the result is printed: CHAT or ACTION_BAR.
+output: CHAT
+
+# Blocks whose names count as an "ore". Remove a line to stop reporting it.
+# BARRIER is deliberately absent: it only stands in for mob spawners.
+ores:
+  - COAL_ORE
+  - DEEPSLATE_COAL_ORE
+  - IRON_ORE
+  - DEEPSLATE_IRON_ORE
+  - COPPER_ORE
+  - DEEPSLATE_COPPER_ORE
+  - GOLD_ORE
+  - DEEPSLATE_GOLD_ORE
+  - REDSTONE_ORE
+  - DEEPSLATE_REDSTONE_ORE
+  - LAPIS_ORE
+  - DEEPSLATE_LAPIS_ORE
+  - DIAMOND_ORE
+  - DEEPSLATE_DIAMOND_ORE
+  - EMERALD_ORE
+  - DEEPSLATE_EMERALD_ORE
+  - NETHER_GOLD_ORE
+  - NETHER_QUARTZ_ORE
+  - ANCIENT_DEBRIS
+
+# ---- messages (classic colour codes with & are supported) ----
+
+# Cooldown still running. %seconds% = whole seconds left.
+cooldown-message: '&c矿石扫描器冷却中: &e%seconds%s'
+
+# Nothing found.
+no-ore-message: '&7半径 &e%radius% &7格内没有发现任何矿石。'
+
+# Header line. %radius% = radius, %total% = number of ore blocks found.
+result-header: '&b矿石扫描 &7(&e%radius% 格&7) &f- &e%total% &7个矿石方块'
+
+# One entry per ore type. %material% = localised ore name, %count% = amount.
+result-entry: '&8> &f%material% &7x&e%count%'
+
+# Joins the entries when output: ACTION_BAR.
+result-separator: ' &7| '
+
+# Item name and lore of the scanner itself.
+item-name: '&b&l矿石扫描器'
+item-lore:
+  - '&7右键使用: 扫描周围 &e%radius% &7格内的所有矿石'
+  - '&7冷却时间: &e%cooldown% &7秒'
+  - '&8矿石探测器 - 时钟'
